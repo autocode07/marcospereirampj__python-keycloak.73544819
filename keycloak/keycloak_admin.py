@@ -95,6 +95,7 @@ class KeycloakAdmin:
 
     @property
     def connection(self):
+        """TODO: Implement this function"""
         return self._connection
 
     @connection.setter
