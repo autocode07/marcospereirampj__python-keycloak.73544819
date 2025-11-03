@@ -69,8 +69,6 @@ class KeycloakAdmin:
                                          custom_headers=custom_headers)
 
         grant_type = ["password"]
-        if client_secret_key:
-            grant_type = ["client_credentials"]
         self._token = keycloak_openid.token(username, password, grant_type=grant_type)
         headers = {
             'Authorization': 'Bearer ' + self.token.get('access_token'),
