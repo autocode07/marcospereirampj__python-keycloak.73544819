@@ -830,7 +830,6 @@ class KeycloakAdmin:
         :param roles: roles list or role (use RoleRepresentation)
         :return Keycloak server response
         """
-
         payload = roles if isinstance(roles, list) else [roles]
         params_path = {"realm-name": self.realm_name, "id": user_id, "client-id": client_id}
         data_raw = self.connection.raw_post(URL_ADMIN_USER_CLIENT_ROLES.format(**params_path),
