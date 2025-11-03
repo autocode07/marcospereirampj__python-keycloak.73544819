@@ -1024,11 +1024,9 @@ class KeycloakAdmin:
         :param payload: ProtocolMapperRepresentation
         :return: Keycloak server Response
         """
-
         params_path = {"realm-name": self.realm_name, "scope-id": client_scope_id}
-
-        data_raw = self.connection.raw_post(URL_ADMIN_CLIENT_SCOPES_ADD_MAPPER.format(**params_path), data=json.dumps(payload))
-
+        data_raw = self.connection.raw_post(URL_ADMIN_CLIENT_SCOPES_ADD_MAPPER.format(**params_path),
+                                            data=json.dumps(payload))
         return raise_error_from_response(data_raw, KeycloakGetError, expected_code=201)
 
     def get_client_secrets(self, client_id):
