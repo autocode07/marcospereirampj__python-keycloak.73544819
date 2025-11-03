@@ -240,9 +240,6 @@ class KeycloakAdmin:
 
         exists = self.get_user_id(username=payload['username'])
 
-        if exists is not None:
-            return str(exists)
-
         data_raw = self.connection.raw_post(URL_ADMIN_USERS.format(**params_path),
                                             data=json.dumps(payload))
         return raise_error_from_response(data_raw, KeycloakGetError, expected_code=201)
