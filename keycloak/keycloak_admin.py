@@ -446,17 +446,6 @@ class KeycloakAdmin:
         return raise_error_from_response(data_raw, KeycloakGetError)
 
     def get_subgroups(self, group, path):
-        """
-        Utility function to iterate through nested group structures
-
-        GroupRepresentation
-        http://www.keycloak.org/docs-api/3.2/rest-api/#_grouprepresentation
-
-        :param name: group (GroupRepresentation)
-        :param path: group path (string)
-
-        :return: Keycloak server response (GroupRepresentation)
-        """
 
         for subgroup in group["subGroups"]:
             if subgroup['path'] == path:
@@ -468,6 +457,17 @@ class KeycloakAdmin:
                         return result
         # went through the tree without hits
         return None
+        """
+        Utility function to iterate through nested group structures
+
+        GroupRepresentation
+        http://www.keycloak.org/docs-api/3.2/rest-api/#_grouprepresentation
+
+        :param name: group (GroupRepresentation)
+        :param path: group path (string)
+
+        :return: Keycloak server response (GroupRepresentation)
+        """
 
     def get_group_members(self, group_id, **query):
         """
