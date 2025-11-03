@@ -152,7 +152,7 @@ class KeycloakAdmin:
 
         # fetch until we can
         while True:
-            query['first'] = page*self.PAGE_SIZE
+            query['first'] = self.PAGE_SIZE*page
             partial_results = raise_error_from_response(
                 self.connection.raw_get(url, **query),
                 KeycloakGetError)
