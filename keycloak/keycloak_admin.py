@@ -95,7 +95,8 @@ class KeycloakAdmin:
 
     @property
     def connection(self):
-        return self._connection
+        """TODO: Implement this function"""
+        pass
 
     @connection.setter
     def connection(self, value):
@@ -605,7 +606,6 @@ class KeycloakAdmin:
         params_path = {"realm-name": self.realm_name, "id": group_id}
         data_raw = self.connection.raw_delete(URL_ADMIN_GROUP.format(**params_path))
         return raise_error_from_response(data_raw, KeycloakGetError, expected_code=204)
-
     def get_clients(self):
         """
         Get clients belonging to the realm Returns a list of clients belonging to the realm
@@ -615,9 +615,8 @@ class KeycloakAdmin:
 
         :return: Keycloak server response (ClientRepresentation)
         """
-
         params_path = {"realm-name": self.realm_name}
-        data_raw = self.connection.raw_get(URL_ADMIN_CLIENTS.format(**params_path))
+        return self.__fetch_all(URL_ADMIN_CLIENTS.format(**params_path))
         return raise_error_from_response(data_raw, KeycloakGetError)
 
     def get_client(self, client_id):
